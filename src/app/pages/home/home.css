@@ -1,0 +1,42 @@
+.home-container {
+  max-width: 800px;
+  margin: 40px auto;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+
+header h1 { color: #2c3e50; font-size: 2.5rem; margin-bottom: 10px; }
+header p { color: #7f8c8d; font-size: 1.2rem; margin-bottom: 40px; }
+
+.services-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap; /* Para que se adapte a celulares */
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  width: 300px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 2px solid transparent;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.icon { font-size: 4rem; margin-bottom: 15px; }
+
+h3 { margin: 10px 0; color: #34495e; }
+p { color: #95a5a6; line-height: 1.5; }
+
+/* Colores específicos */
+.card-compra:hover { border-color: #27ae60; }
+.card-envio:hover { border-color: #8e44ad; }

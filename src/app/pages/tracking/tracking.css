@@ -1,0 +1,31 @@
+.container { max-width: 500px; margin: 20px auto; font-family: sans-serif; }
+.header-nav { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.btn-back { background: #eee; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; }
+
+/* Tarjeta de Estado */
+.estado-card {
+  padding: 30px; border-radius: 15px; text-align: center; color: white; margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: background 0.5s;
+}
+.estado-card h1 { margin: 10px 0; font-size: 1.5rem; }
+
+/* Colores de Estado */
+.pendiente { background: linear-gradient(135deg, #f1c40f, #f39c12); }
+.asignado { background: linear-gradient(135deg, #3498db, #2980b9); }
+.encamino { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+
+/* Animación Parpadeo */
+.blink { animation: parpadeo 2s infinite; }
+@keyframes parpadeo { 50% { opacity: 0.5; } }
+
+/* Sección Info */
+.info-section { background: white; padding: 20px; border-radius: 10px; border: 1px solid #ddd; }
+.lista-productos ul { padding-left: 20px; color: #555; }
+.total-final { color: #27ae60; text-align: right; border-top: 2px solid #eee; padding-top: 10px; }
+
+/* Puntos de Ruta */
+.ruta-info { margin: 15px 0; background: #f9f9f9; padding: 10px; border-radius: 8px; }
+.punto { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; font-size: 0.9rem; }
+.dot { width: 20px; height: 20px; border-radius: 50%; color: white; text-align: center; font-size: 0.8rem; line-height: 20px; font-weight: bold; }
+.dot.a { background: #e67e22; }
+.dot.b { background: #8e44ad; }

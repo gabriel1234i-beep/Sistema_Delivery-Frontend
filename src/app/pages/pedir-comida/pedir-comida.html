@@ -1,0 +1,82 @@
+<div class="container">
+  <div class="header-nav">
+    <button (click)="volverHome()" class="btn-back">⬅ Volver al Inicio</button>
+    <h2>📦 Realizar Compra</h2>
+  </div>
+
+  <p class="subtitle">Servicio de compra y delivery</p>
+  
+  <form (ngSubmit)="enviarCompra()">
+    
+    <!-- DATOS DEL CLIENTE -->
+    <div class="section">
+      <h3>1. Datos del Cliente</h3>
+      
+      <div class="form-group">
+        <label>Nombre del Cliente:</label>
+        <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Juan Perez" required>
+      </div>
+
+      <div class="form-group">
+        <label>Teléfono:</label>
+        <input type="text" [(ngModel)]="telefono" name="telefono" placeholder="Ej: 77712345" required>
+      </div>
+    </div>
+
+    <!-- DATOS DE LA COMPRA -->
+    <div class="section">
+      <h3>2. Detalle de la Compra</h3>
+
+      <div class="form-group">
+        <label>Comercio / Lugar de Compra:</label>
+        <select [(ngModel)]="Idcomercio" name="comercio" required>
+          <option value="" disabled selected>Selecciona un comercio...</option>
+          <option *ngFor="let c of listaComercios" [value]="c.id">
+            {{ c.nombre }} ({{ c.categoria }})
+          </option>
+          <!-- Nota: "Opcional otro lugar" requeriría lógica extra en backend, 
+               por ahora mantenemos los de la BD para que funcione el ID -->
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>¿Qué debemos comprar? (Detalle):</label>
+        <textarea [(ngModel)]="detalleCompra" name="detalle" rows="2" placeholder="Ej: 2 Hamburguesas dobles sin pepinillo" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Precio Estimado (Bs):</label>
+        <input type="number" [(ngModel)]="precioEstimado" name="precio" placeholder="0.00" required>
+      </div>
+    </div>
+
+    <!-- UBICACIÓN DE ENTREGA -->
+    <div class="section">
+      <h3>3. Ubicación de Entrega</h3>
+      
+      <div class="gps-box">
+        <button type="button" (click)="simularGPS()" class="btn-gps">
+          📍 Simular GPS (Obtener Ubicación)
+        </button>
+        <div class="coords" *ngIf="latitud !== 0">
+          <small>Lat: {{latitud}} | Lng: {{longitud}}</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Dirección / Calle:</label>
+        <input type="text" [(ngModel)]="direccion" name="direccion" placeholder="Ej: Calle 15 de Calacoto #123" required>
+      </div>
+
+      <div class="form-group">
+        <label>Referencia:</label>
+        <input type="text" [(ngModel)]="referencia" name="ref" placeholder="Ej: Casa verde portón negro" required>
+      </div>
+    </div>
+
+    <!-- BOTÓN FINAL -->
+    <button type="submit" class="btn-confirmar">
+      ✅ CONFIRMAR COMPRA
+    </button>
+  </form>
+</div>

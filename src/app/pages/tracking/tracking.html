@@ -1,0 +1,94 @@
+<div *ngIf="!pedido" style="text-align: center; margin-top: 50px;">
+  <h2>⏳ Cargando datos del pedido...</h2>
+  <p>Esperando respuesta del servidor.</p>
+</div>
+<div *ngIf="pedido" style="background: black; color: #0f0; padding: 10px; margin: 20px;">
+  <h3>🔍 MODO DEBUG (Borrame luego)</h3>
+  <pre>{{ pedido | json }}</pre>
+</div>
+
+<div class="container" *ngIf="pedido"> <!-- Solo muestra si ya cargó datos -->
+  
+  <!-- CABECERA -->
+  <div class="header-nav">
+    <button (click)="volverHome()" class="btn-back">⬅ Inicio</button>
+    <h2>🧾 Pedido #{{pedido.id}}</h2>
+  </div>
+
+  <!-- TARJETA DE ESTADO (Cambia de color según estado) -->
+  <div class="estado-card" [ngClass]="{
+    'pendiente': pedido.estado == 1,
+    'asignado': pedido.estado == 2,
+    'encamino': pedido.estado == 3
+  }">
+    <small>ESTADO ACTUAL</small>
+    
+    <h1 *ngIf="pedido.estado == 1">🕒 BUSCANDO REPARTIDOR...</h1>
+    <h1 *ngIf="pedido.estado == 2">👨‍✈️ REPARTIDOR ASIGNADO</h1>
+    <h1 *ngIf="pedido.estado == 3">🛵 EN CAMINO</h1>
+    
+    <p class="blink" *ngIf="pedido.estado === 1">Tu solicitud está en espera.</p>
+    <p *ngIf="pedido.estado == 2">¡Un repartidor aceptó tu pedido!</p>
+    <p *ngIf="pedido.estado == 3">El pedido va rumbo a tu dirección.</p>
+  </div>
+
+  <!-- DETALLES SEGÚN TIPO -->
+  <div class="info-section">
+    
+    <h3>📋 Detalles</h3>
+    <p><strong>Cliente:</strong> {{pedido.nombreCliente}}</p>
+
+    <!-- CASO 1: ES UNA COMPRA (Tipo 1) -->
+    <div *ngIf="pedido.tipoServicio == 1">
+      <!-- Agregamos el ? después de comercio -->
+      <p><strong>Lugar:</strong> {{pedido.comercio?.nombre || 'Comercio no especificado'}}</p>
+      <p><strong>Categoría:</strong> {{pedido.comercio?.categoria}}</p>
+      
+      <div class="lista-productos">
+        <h4>Productos:</h4>
+        <!-- Verificamos si hay detalles -->
+        <ul *ngIf="pedido.detalles && pedido.detalles.length > 0">
+          <li *ngFor="let item of pedido.detalles">
+            {{item.cantidad}}x {{item.nombreProducto}} - {{item.precioUnitario}} Bs
+          </li>
+        </ul>
+        <p *ngIf="!pedido.detalles || pedido.detalles.length == 0">
+            <em>No hay productos listados.</em>
+        </p>
+      </div>
+      <p><strong> Recoger en:</strong> {{pedido.ubicacionOrigen?.direccionTexto}}</p>
+      <p><strong>Dirección Entrega:</strong> {{pedido.ubicacionDestino?.direccionTexto}}</p>
+    </div>
+
+    <!-- CASO 2: ES UN ENVÍO (Tipo 2) -->
+    <div *ngIf="pedido.tipoServicio === 2">
+  <p><strong>Paquete:</strong> {{pedido.descripcionPaquete}}</p>
+  
+  <div class="ruta-info">
+    <div class="punto">
+      <span class="dot a">A</span> 
+      <!-- Fíjate que sea .direccionTexto (minúscula) -->
+      <strong>Recojo:</strong> {{pedido.ubicacionOrigen?.direccionTexto}}
+    </div>
+    <div class="punto">
+      <span class="dot b">B</span> 
+      <strong>Entrega:</strong> {{pedido.ubicacionDestino?.direccionTexto}}
+    </div>
+  </div>
+</div>
+
+    <hr>
+
+    <!-- TOTALES -->
+    <div class="totales">
+      <p *ngIf="pedido.tipoServicio == 1">Subtotal Productos: {{pedido.totalProductos}} Bs</p>
+      <p>Costo Envío: {{pedido.costoEnvio}} Bs</p>
+      
+      <!-- CORRECCIÓN AQUÍ: Usamos suma matemática (+) -->
+      <h2 class="total-final">
+        Total: {{ (pedido.totalProductos || 0) + (pedido.costoEnvio || 0) }} Bs
+      </h2>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="home-container">
+  <header>
+    <h1>👋 Hola, ¿Qué necesitas hoy?</h1>
+    <p>Selecciona un servicio para continuar</p>
+  </header>
+
+  <div class="services-grid">
+    
+    <!-- OPCIÓN 1: COMPRA (Lo que ya hicimos) -->
+    <div class="card card-compra" (click)="irACompra()">
+      <div class="icon">🛍️</div>
+      <h3>Realizar Compra</h3>
+      <p>Pide comida, farmacia o supermercado. Nosotros lo compramos por ti.</p>
+    </div>
+
+    <!-- OPCIÓN 2: ENVÍO (Lo que haremos después) -->
+    <div class="card card-envio" (click)="irAEnvio()">
+      <div class="icon">📦</div>
+      <h3>Realizar Envío / Pedido</h3>
+      <p>Envía llaves, documentos o paquetes de un punto A a un punto B.</p>
+    </div>
+
+  </div>
+</div>

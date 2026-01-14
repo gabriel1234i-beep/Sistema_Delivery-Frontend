@@ -1,0 +1,73 @@
+<div class="container">
+  
+  <!-- Encabezado con Botón Volver -->
+  <div class="header-nav">
+    <button (click)="volverHome()" class="btn-back">⬅ Volver al Inicio</button>
+    <h2>📦 Realizar Envío</h2>
+  </div>
+  
+  <p class="subtitle">Llevamos tus paquetes de un punto A a un punto B</p>
+
+  <form (ngSubmit)="enviarPedido()">
+
+    <!-- SECCIÓN 1: CLIENTE -->
+    <div class="section">
+      <h3>1. Datos de Contacto</h3>
+      <div class="row">
+        <div class="col">
+          <label>Tu Nombre:</label>
+          <input type="text" [(ngModel)]="cliente.nombre" name="nom" required>
+        </div>
+        <div class="col">
+          <label>Teléfono:</label>
+          <input type="text" [(ngModel)]="cliente.telefono" name="tel" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: PAQUETE -->
+    <div class="section">
+      <h3>2. ¿Qué enviamos?</h3>
+      <label>Descripción del Paquete:</label>
+      <textarea [(ngModel)]="descripcionPaquete" name="desc" rows="2" placeholder="Ej: Llaves de casa, Sobre manila..." required></textarea>
+    </div>
+
+    <!-- SECCIÓN 3: PUNTO DE RECOJO (ORIGEN) -->
+    <div class="section origen">
+      <h3>3. 🚩 Punto de Recojo (Origen)</h3>
+      
+      <button type="button" (click)="simularGPS('recojo')" class="btn-gps">
+        📍 Obtener Ubicación de Recojo
+      </button>
+      <p class="coords" *ngIf="recojo.lat">GPS: {{recojo.lat}}, {{recojo.lng}}</p>
+
+      <label>Dirección:</label>
+      <input type="text" [(ngModel)]="recojo.direccion" name="dirA" placeholder="Calle y número" required>
+      
+      <label>Referencia:</label>
+      <input type="text" [(ngModel)]="recojo.referencia" name="refA" placeholder="Ej: Portón café" required>
+    </div>
+
+    <!-- SECCIÓN 4: PUNTO DE ENTREGA (DESTINO) -->
+    <div class="section destino">
+      <h3>4. 🏁 Punto de Entrega (Destino)</h3>
+      
+      <button type="button" (click)="simularGPS('entrega')" class="btn-gps">
+        📍 Obtener Ubicación de Entrega
+      </button>
+      <p class="coords" *ngIf="entrega.lat">GPS: {{entrega.lat}}, {{entrega.lng}}</p>
+
+      <label>Dirección:</label>
+      <input type="text" [(ngModel)]="entrega.direccion" name="dirB" placeholder="Calle y número" required>
+      
+      <label>Referencia:</label>
+      <input type="text" [(ngModel)]="entrega.referencia" name="refB" placeholder="Ej: Edificio Los Pinos" required>
+    </div>
+
+    <!-- BOTÓN FINAL -->
+    <button type="submit" class="btn-confirmar">
+      🚀 SOLICITAR ENVÍO
+    </button>
+
+  </form>
+</div>
